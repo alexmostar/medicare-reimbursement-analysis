@@ -247,25 +247,25 @@ The state map uses a diverging color scale centered on the national weighted ave
 
 ---
 
+
 ## SQL Workflow
 
-The PostgreSQL analysis follows a reproducible pipeline:
+The PostgreSQL analysis is organized into a single SQL script that documents the complete analytical process.
 
-### 1. Raw Data Setup
+### 1. Raw Table Setup
 
-Created the PostgreSQL table used to store the CMS inpatient dataset while preserving identifiers such as DRG codes, provider CCNs, ZIP codes, and state FIPS codes as character fields where appropriate.
+- Created the PostgreSQL table for the CMS inpatient dataset.
+- Preserved identifiers such as DRG codes, provider CCNs, ZIP codes, and state FIPS codes as character fields.
+- Included instructions for importing the raw CSV file through pgAdmin.
 
-### 2. Data Quality Validation
+### 2. Data Quality Checks
 
-Checked:
+- Confirmed dataset size and unique hospital, DRG, and state counts.
+- Checked for duplicate hospital-DRG combinations.
+- Reviewed discharge and Medicare payment ranges.
+- Examined extreme Medicare payment observations.
 
-- Row counts
-- Duplicate hospital-DRG combinations
-- Numeric ranges
-- Extreme Medicare payment observations
-- Unique hospital, DRG, and state counts
-
-### 3. DRG-Level Exploration
+### 3. Initial DRG-Level Exploration
 
 Calculated:
 
@@ -273,31 +273,21 @@ Calculated:
 - State coverage
 - Total discharges
 - Average Medicare payment
-
-### 4. Payment Variation Analysis
-
-Calculated:
-
 - Standard deviation
 - Coefficient of variation
-- Median
-- Q1 and Q3
-- Interquartile range
-- Relative IQR
 
-### 5. Geographic Coverage Analysis
+### 4. Geographic Coverage by DRG
 
-Calculated the number of reporting hospitals for every:
+Calculated the number of reporting hospitals for each DRG and state combination and identified the number of states with at least three reporting hospitals.
 
-**DRG + State**
+### 5. Robust Variation and Final DRG Selection
 
-and identified the number of states with at least three reporting hospitals.
+- Calculated median, Q1, Q3, and relative IQR.
+- Applied minimum hospital, discharge, and geographic coverage requirements.
+- Prioritized DRGs with complete geographic coverage.
+- Ranked eligible DRGs by relative IQR, resulting in the selection of DRG 392.
 
-### 6. DRG Eligibility and Ranking
-
-Applied volume and geographic-coverage requirements before ranking eligible DRGs using robust payment variation.
-
-### 7. DRG 392 State Analysis
+### 6. DRG 392 State-Level Analysis
 
 Calculated:
 
@@ -306,17 +296,27 @@ Calculated:
 - Unweighted average Medicare payment
 - Discharge-weighted average Medicare payment
 
-### 8. Tableau Views
+### 7. DRG 392 Hospital-Level Detail and National Summary
 
-Created reusable PostgreSQL views:
+- Created hospital-level records for DRG 392.
+- Calculated the national discharge-weighted average Medicare payment.
+- Grouped hospital payments into $1,000 payment ranges.
+- Calculated hospital counts and percentages for each payment range.
+- Calculated minimum, maximum, mean, and median hospital payments.
 
-- `drg_selection_summary`
-- `drg392_state_summary`
-- `drg392_hospital_detail`
+### 8. Final Tableau Data Sources
 
-These views were used to prepare the datasets used in Tableau.
+Created four reusable PostgreSQL views:
 
----
+| View | Purpose |
+| --- | --- |
+| `drg_selection_summary` | DRG screening and selection rankings |
+| `drg392_state_summary` | State-level reimbursement analysis |
+| `drg392_hospital_detail` | Hospital-level payment distribution and detail |
+| `drg392_national_summary` | National summary metrics |
+
+These views provide the data used to develop the final Tableau dashboard.
+
 
 ## Tools Used
 
@@ -340,22 +340,19 @@ https://data.cms.gov/provider-summary-by-type-of-service/medicare-inpatient-hosp
 
 ---
 
+
 ## Repository Structure
 
 ```text
-Medicare-Reimbursement-Analysis/
+medicare-reimbursement-analysis/
 │
-├── sql/
-│   └── medicare_reimbursement_analysis.sql
-│
-├── tableau/
-│   └── Medicare_Reimbursement_DRG392_Dashboard.twbx
-│
-├── images/
-│   └── Medicare_Dashboard.png
-│
+├── Medicare_Reimbursement_Analysis.sql
+├── Medicare_Reimbursement_Analysis_Report.pdf
+├── Medicare_Reimbursement_DRG392_Dashboard.twbx
+├── Medicare_Dashboard.png
 └── README.md
 ```
+
 
 ---
 
