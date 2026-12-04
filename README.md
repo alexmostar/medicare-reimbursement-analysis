@@ -384,4 +384,4 @@ Key skills demonstrated include:
 - Translating complex SQL analysis into an interactive Tableau dashboard
 - Communicating analytical methodology, findings, and limitations clearly
 
-The project demonstrates how combining **data validation, statistical reasoning, SQL, and data visualization** can produce a more defensible analysis than simply ranking raw averages or selecting observations based on 
+The project demonstrates how combining data validation, statistical reasoning, SQL, and data visualization can support more informed analytical decisions and provide a better understanding of Medicare reimbursement variation.
