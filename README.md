@@ -23,6 +23,10 @@ Tableau Public was then used to visualize state-level reimbursement differences,
 
 **[View the interactive Tableau dashboard](https://public.tableau.com/app/profile/alex.mostar7231/viz/Medicare_Reimbursement_DRG392_Dashboard/Dashboard)**
 
+## Project Report
+
+**[View the Full Project Report (PDF)](Medicare_Reimbursement_Analysis_Report.pdf)**
+
 ## Dashboard Preview
 
 ![Medicare Reimbursement Dashboard](Medicare_Dashboard.png)
